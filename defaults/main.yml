@@ -5,6 +5,8 @@ postgresql_listen: localhost
 autopostgresqlbackup: yes
 autopostgresqlbackup_dbnames: all
 
+install_monit: yes
+
 install_phppgadmin: yes
 securize_phppgadmin: yes
 phppgadmin_allow: []  # [{'ip': '192.168.1.10', 'name': 'admin'}]

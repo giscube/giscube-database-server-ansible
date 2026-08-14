@@ -69,7 +69,16 @@
 - include: phppgadmin.yml
   when: install_phppgadmin|bool
 
-- template:
+- name: install monit
+  apt:
+    name:
+    - monit
+    state: latest
+  tags: packages
+  when: install_monit|bool
+
+- name: monitor postgresql with monit
+  template:
         backup=yes
         src=etc/monit/conf.d/postgresql.j2
         dest=/etc/monit/conf.d/postgresql
@@ -78,3 +87,4 @@
         mode=0644
   notify:
   - restart monit
+  when: install_monit|bool
